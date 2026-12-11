@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6354d9"><meta name="description" content="Ваш личный словарь и короткие тренировки с интервальным повторением.">
+  <title>Lexi — слова, которые остаются</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Lexi — главная"><span class="brand-icon">L<span>•</span></span>lexi<span class="brand-dot">.</span></a>
+    <div class="workspace">ВАШЕ ПРОСТРАНСТВО</div>
+    <nav aria-label="Основная навигация">
+      <button data-view="today" class="nav active"><span>◈</span> Сегодня <span id="nav-count" class="badge">0</span></button>
+      <button data-view="dictionary" class="nav"><span>▤</span> Мой словарь</button>
+      <button data-view="progress" class="nav"><span>▥</span> Мой прогресс</button>
+    </nav>
+    <div class="sidebar-note"><span class="note-art">✳</span><h3>Понемногу. Каждый день.</h3><p>Несколько минут сегодня — больше слов в памяти завтра.</p></div>
+    <button id="account" class="account"><span class="avatar">Л</span><span><b id="account-title">Личное пространство</b><small id="account-mode">Демо · на этом устройстве</small></span><span>⋯</span></button>
+  </aside>
+  <main>
+    <header class="topbar"><span>Слова, которые остаются с вами</span><span id="date"></span></header>
+    <div class="page">
+      <div class="page-heading"><div><div class="eyebrow">МАЛЕНЬКИЕ ШАГИ, БОЛЬШОЙ ПРОГРЕСС</div><h1 id="page-title">Время для новых слов<span>.</span></h1><p id="page-subtitle">Добавляйте важное. Повторяйте вовремя. Запоминайте надолго.</p></div><button id="open-add" class="primary"><span>＋</span> Добавить слово</button></div>
+      <div id="mode-banner" class="mode-banner"><span>Деморежим: слова и прогресс хранятся только в этом браузере.</span><button id="connect">Об аккаунте</button></div>
+      <section id="today-view">
+        <div class="stats"><div class="stat"><span class="stat-icon purple">▤</span><div><span>В вашем словаре</span><strong id="total">0</strong></div><small>слов для новых возможностей</small></div><div class="stat"><span class="stat-icon orange">◷</span><div><span>Пора повторить</span><strong id="due">0</strong></div><small>небольшой вклад в вашу память</small></div><div class="stat"><span class="stat-icon green">✓</span><div><span>Повторений сегодня</span><strong id="reviewed">0</strong></div><small>каждое повторение имеет значение</small></div></div>
+        <div class="study-layout"><section class="practice-panel"><div class="panel-label"><span>ВАША ЕЖЕДНЕВНАЯ ПРАКТИКА</span><span class="pill">Интервальное повторение</span></div><div id="practice-content"></div></section><aside class="how-panel"><span class="small-label">УЧИТЬСЯ ЛЕГЧЕ, ЧЕМ КАЖЕТСЯ</span><h2>У каждого слова<br>своё время.</h2><p>Мы возвращаем слово в тот момент, когда пора освежить его в памяти.</p><div class="steps"><div><span>1</span><div><b>Вспомните значение</b><p>Дайте себе несколько секунд.</p></div></div><div><span>2</span><div><b>Откройте ответ</b><p>Проверьте, что удалось вспомнить.</p></div></div><div><span>3</span><div><b>Оцените себя</b><p>Мы запланируем следующее повторение.</p></div></div></div><div class="gentle-note">✧ &nbsp; Ошибаться — часть обучения.</div></aside></div>
+        <section class="recent-section"><div class="section-heading"><h2>Недавно добавленные</h2><button id="all-words" class="text-button">Весь словарь</button></div><div id="recent-list"></div></section>
+      </section>
+      <section id="dictionary-view" hidden><div class="dictionary-tools"><label class="search-label">Поиск по слову или определению<input id="search" type="search" placeholder="Например, serendipity"></label><label>Язык<select id="language-filter"><option value="">Все языки</option></select></label></div><div id="dictionary-list"></div></section>
+      <section id="progress-view" hidden><div class="progress-card"><span class="eyebrow">ВАШ ПУТЬ</span><h2>Каждое повторение — шаг вперёд.</h2><p id="progress-summary"></p><div id="week-chart" class="week-chart" aria-label="Повторения за последние 7 дней"></div><p class="muted">Количество повторений за последние 7 дней. Оценки помогают выбрать время следующей тренировки.</p><div id="rating-summary" class="rating-summary"></div></div></section>
+      <footer>lexi. <span>Не больше слов за раз. Больше слов навсегда.</span><span>Сделано для любопытных</span></footer>
+    </div>
+  </main>
+  <dialog id="add-dialog"><form id="add-form"><div class="dialog-header"><div><span class="eyebrow">ПОПОЛНЯЕМ СЛОВАРЬ</span><h2>Новое слово</h2></div><button type="button" class="close" data-close="add-dialog" aria-label="Закрыть">×</button></div><label>Слово или выражение<input id="word" name="word" required maxlength="120" placeholder="Например, serendipity" autocomplete="off"></label><label>Язык<select id="language" name="language"><option>Английский</option><option>Испанский</option><option>Немецкий</option><option>Французский</option><option>Итальянский</option><option>Другой</option></select></label><label>Определение или перевод<textarea id="definition" name="definition" required maxlength="2000" rows="3" placeholder="Счастливая случайность; неожиданная удачная находка"></textarea></label><label>Пример <span class="muted">· необязательно</span><input id="example" name="example" maxlength="500" placeholder="A moment of pure serendipity."></label><p id="add-error" class="error" role="alert"></p><button class="primary full" type="submit">Сохранить слово</button></form></dialog>
+  <dialog id="auth-dialog"><div class="dialog-header"><div><span class="eyebrow">ВАШ ЛИЧНЫЙ СЛОВАРЬ</span><h2 id="auth-title">Слова всегда с вами</h2></div><button class="close" data-close="auth-dialog" aria-label="Закрыть">×</button></div><p id="auth-description"></p><form id="auth-form"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Пароль<input name="password" type="password" minlength="8" required autocomplete="current-password"></label><div class="auth-actions"><button class="primary" name="action" value="login">Войти</button><button class="secondary" name="action" value="signup">Создать аккаунт</button></div></form><button id="logout" class="secondary" hidden>Выйти из аккаунта</button><p id="auth-message" role="status"></p></dialog>
+  <dialog id="delete-dialog"><h2>Удалить слово?</h2><p>Карточка и история её повторений будут удалены.</p><div class="auth-actions"><button id="cancel-delete" class="secondary">Отмена</button><button id="confirm-delete" class="danger">Удалить</button></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

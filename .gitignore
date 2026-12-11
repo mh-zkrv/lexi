@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+dist/
+deployment/
+.vercel/
+node_modules/
+test-results/
+# Личные ключи, локальные учётные данные и выгрузки БД
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+*.dump
+*.backup
