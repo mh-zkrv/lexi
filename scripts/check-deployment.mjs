@@ -13,6 +13,10 @@ for (const file of ['styles.css','app.js','srs.js','storage.js','supabase.js','f
     assert.match(body,/https:\/\/entddobhuxaawpchjfwk\.supabase\.co/);
     assert.match(body,/sb_publishable_/);
     assert.doesNotMatch(body,/sb_secret_|service_role/);
+    if (process.argv[3]) {
+      const config = JSON.parse(body.replace(/^export default\s*/, '').replace(/;\s*$/, ''));
+      assert.equal(config.revision, process.argv[3], 'Опубликованная версия должна совпадать с проверяемым коммитом GitHub');
+    }
   }
 }
 console.log(`${origin}: HTTP 200, все 7 ресурсов доступны, заголовки безопасности и публичная конфигурация Supabase проверены`);

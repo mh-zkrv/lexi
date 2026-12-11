@@ -17,7 +17,8 @@ export async function build() {
   for (const name of ['index.html', 'styles.css', 'app.js', 'srs.js', 'storage.js', 'supabase.js', 'favicon.svg']) {
     await copyFile(path.join(root, 'src', name), path.join(root, 'dist', name));
   }
-  await writeFile(path.join(root, 'dist/config.js'), `export default ${JSON.stringify({ url: url.replace(/\/$/, ''), key })};\n`);
+  const revision = process.env.VERCEL_GIT_COMMIT_SHA || null;
+  await writeFile(path.join(root, 'dist/config.js'), `export default ${JSON.stringify({ url: url.replace(/\/$/, ''), key, revision })};\n`);
   console.log(`Сборка готова: ${url ? 'Supabase' : 'локальный деморежим'} · dist/`);
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await build();
